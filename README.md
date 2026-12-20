@@ -1,19 +1,18 @@
 # brainfuck christmas tree
 
-Анимированная ASCII-ёлочка, целиком написанная на Brainfuck.
+Animated ASCII Christmas tree written entirely in Brainfuck.
 
-В репозитории ровно один исполняемый файл — `tree.bf` (591 848 байт чистого Brainfuck: только `+ - < > [ ] . ,` и переносы строк). Никаких Python, Rust, shell-скриптов и зависимостей.
+The only code in this repo is `tree.bf` — pure Brainfuck, about 592 KB, no other languages or dependencies.
 
-## Что происходит
+## What it does
 
-- 24 кадра, бесконечный цикл
-- ANSI-цвета: зелёная ёлка, жёлтая мерцающая звезда, разноцветные мигающие игрушки, коричневый ствол, белый снег
-- снежинки падают (у части скорость 2 клетки за кадр, у части — 1)
-- внизу `M E R R Y   C H R I S T M A S`
-- размер сцены: 46 колонок × 22 строки, сцена перерисовывается через `ESC[H` (cursor home), поэтому не мерцает и не скроллится
-- анимация идёт в alternate screen buffer (`ESC[?1049h`), курсор скрыт — основной экран и скроллбэк терминала не засоряются
+- 24-frame looping animation
+- ANSI colors: green tree, twinkling star, blinking ornaments, brown trunk, falling snow
+- `MERRY CHRISTMAS` at the bottom
+- runs in the alternate screen buffer with hidden cursor, so terminal scrollback stays clean
+- scene size: 46 columns x 22 rows
 
-Так выглядит один кадр без цветов:
+One frame without colors:
 
 ```text
                     \ | /                     
@@ -40,18 +39,10 @@
         M E R R Y   C H R I S T M A S         
 ```
 
-## Запуск
+## Run
 
-Нужен любой Brainfuck-интерпретатор, например:
+You need any Brainfuck interpreter, for example `bf tree.bf`.
 
-```sh
-bf tree.bf
-# или
-brainfuck tree.bf
-```
+Stop with `Ctrl+C`. If your interpreter leaves the terminal in the alternate screen or hides the cursor after stopping, run `reset`.
 
-Остановить — `Ctrl+C`. Установленный `bf` (`~/.local/bin/bf`) перехватывает сигнал и чисто возвращает терминал: показывает курсор и выходит из alternate screen, так что после остановки не нужно делать `clear`.
-
-Если запускаешь через другой интерпретатор (он не умеет перехватывать `Ctrl+C`), после остановки может остаться alt-screen или пропавший курсор — тогда выполни `reset` (или `tput rmcup; tput cnorm`).
-
-Требования к терминалу: минимум **46 колонок** и **22 строки**, поддержка ANSI escape-последовательностей. При меньшем размере строки будут переноситься и картинка поедет. Скорость зависит от интерпретатора: внутри `tree.bf` есть busy-wait цикл между кадрами, на быстром C-интерпретаторе это примерно 10–20 кадров в секунду.
+Requirements: terminal at least 46 columns x 22 rows, ANSI escape support. Speed depends on the interpreter (about 10-20 fps on a fast C interpreter).
