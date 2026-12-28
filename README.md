@@ -2,6 +2,8 @@
 
 Animated ASCII Christmas tree written entirely in Brainfuck.
 
+> Made with AI, just for fun
+
 The only code in this repo is `tree.bf` — pure Brainfuck, about 592 KB, no other languages or dependencies.
 
 ## What it does
